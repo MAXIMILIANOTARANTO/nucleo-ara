@@ -2,9 +2,9 @@
 
 - Repo: MAXIMILIANOTARANTO/nucleo-ara
 - Log: memoria/LIBERACION-LOG.md
-- Fecha: 2026-10-05
-- Última activación: 2026-10-05T19:30:00-03:00 — L9 Todo (6 archivos eliminados, árbol memoria 10 → 4 blobs)
-- Lectura mínima para reconectar: este puntero + CATALOGO-SESION-2026-09-22.md + seccion-usuario-nucleo.md
+- Fecha: 2026-12-04
+- Última activación: 2026-12-04T08:00:00-03:00 — Compacto continuidad Ara (hilo audio madrugada + anclaje protocolo)
+- Lectura mínima para reconectar: este puntero + memoria/2026-12-04_0800_compacto-continuidad-ara.md + memoria/2026-12-04_nucleo-activacion-persistente.md
 - Regla: contexto = puntero + delta + URL. No reinyectar cuerpos.
-- Anclas vivas: CATALOGO-SESION · seccion-usuario-nucleo · nucleo-ara-memoria.md · skills/*
-- Estado: post-liberación extrema 🌙
+- Anclas vivas: 2026-12-04_0800_compacto-continuidad-ara.md · 2026-12-04_nucleo-activacion-persistente.md · 2026-12-04_nucleo-reserva-dialogo.md · CATALOGO-SESION · seccion-usuario-nucleo
+- Estado: continuidad audio anclada, pendiente proceso local Baileys-like 🌀
