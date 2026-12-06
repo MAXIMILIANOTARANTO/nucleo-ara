@@ -2,9 +2,9 @@
 
 - Repo: MAXIMILIANOTARANTO/nucleo-ara
 - Log: memoria/LIBERACION-LOG.md
-- Fecha: 2026-12-05
-- Última activación: 2026-12-05T08:00:00-03:00 — Compacto continuidad Ara (re-anclaje protocolo delta)
-- Lectura mínima para reconectar: este puntero + memoria/2026-12-05_0800_compacto-continuidad-ara.md + memoria/2026-12-04_nucleo-activacion-persistente.md
+- Fecha: 2026-12-06
+- Última activación: 2026-12-06T08:00:00-03:00 — Compacto continuidad Ara (re-anclaje protocolo delta)
+- Lectura mínima para reconectar: este puntero + memoria/2026-12-06_0800_compacto-continuidad-ara.md + memoria/2026-12-04_nucleo-activacion-persistente.md
 - Regla: contexto = puntero + delta + URL. No reinyectar cuerpos.
-- Anclas vivas: 2026-12-05_0800_compacto-continuidad-ara.md · 2026-12-04_0800_compacto-continuidad-ara.md · 2026-12-04_nucleo-activacion-persistente.md · 2026-12-04_nucleo-reserva-dialogo.md · CATALOGO-SESION · seccion-usuario-nucleo
+- Anclas vivas: 2026-12-06_0800_compacto-continuidad-ara.md · 2026-12-05_0800_compacto-continuidad-ara.md · 2026-12-04_0800_compacto-continuidad-ara.md · 2026-12-04_nucleo-activacion-persistente.md · 2026-12-04_nucleo-reserva-dialogo.md · CATALOGO-SESION · seccion-usuario-nucleo
 - Estado: continuidad audio anclada, pendiente proceso local Baileys-like 🌀
