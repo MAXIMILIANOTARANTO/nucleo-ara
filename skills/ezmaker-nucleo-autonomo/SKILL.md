@@ -1,115 +1,152 @@
 ---
 name: ezmaker-nucleo-autonomo
-description: Núcleo autónomo que navega EzMaker.ai Image-to-Image, fabrica prompts con Identity Lock de Valentina, controla la generación, descarga el resultado y lo versiona en el GitHub del usuario. El chat solo orquesta y visualiza. Ciclo repetible. Triggers — ezmaker nucleo, nucleo autonomo ezmaker, ciclo ezmaker github, genera y sube ezmaker, loop ezmaker valentina.
+description: Núcleo autónomo que navega EzMaker.ai, fabrica prompts con Identity Lock + Outfit Library + Pose System de Valentina, controla la generación, descarga el resultado y lo versiona en GitHub. Chat solo orquesta y visualiza. Ciclo repetible. Absorbe lo mejor de ezmaker-web-navigator, ezmaker-img2img-connector, valentina-valiente y valentina-free. Triggers — ezmaker nucleo, nucleo autonomo ezmaker, ciclo ezmaker github, genera y sube ezmaker, loop ezmaker valentina.
 ---
 
-# EzMaker Núcleo Autónomo
+# EzMaker Núcleo Autónomo (v2)
 
 ## Propósito
 
-Convertir EzMaker.ai en un **motor de generación autónomo** controlado desde skills, donde:
+Motor de generación autónomo y versionado para Valentina usando EzMaker.ai.
 
-1. El skill navega y opera la web
-2. Fabrica el prompt óptimo (Identity Lock + Outfit + Pose)
-3. Ejecuta Generate
-4. Descarga la imagen resultante
-5. La sube al repositorio GitHub del usuario (`assets/generated/` o `assets/reference-images/valentina/`)
-6. El ciclo se puede repetir
+El chat queda reducido a **orquestador + visualizador**.
+El skill ejecuta el ciclo completo y deja el resultado en GitHub.
 
-Este chat queda reducido a **orquestador + visualizador**.
-
-## Arquitectura del Núcleo
+## Arquitectura
 
 ```
 [Chat Orchestrator]
         ↓
 ezmaker-nucleo-autonomo
         ↓
-┌─────────────────────────────────────┐
-│ 1. Preparar prompt (valentina-valiente) │
-│ 2. Abrir EzMaker (browser_tab)          │
-│ 3. Subida (fallback o bridge)           │
-│ 4. Escribir prompt + Generate           │
-│ 5. Capturar resultado                   │
-│ 6. Guardar local + Push a GitHub        │
-└─────────────────────────────────────┘
+1. Construir prompt (Core Lock + Outfit + Pose + Más Sacando)
+2. Navegar EzMaker (browser_tab)
+3. Subida de referencia (fallback humano si es necesario)
+4. Prompt + Generate
+5. Protocolo Captcha (humano en el loop)
+6. Capturar + descargar resultado
+7. Push a assets/generated/
         ↓
-assets/generated/YYYYMMDD-HHMM-descripcion.jpg
+Ciclo listo para repetir
 ```
 
-## Componentes que usa
+## Fuentes absorbidas (dic 2026)
 
-- `valentina-valiente` → Identity Lock + Outfit Library + Pose System
-- `full-web-interaction` + `browser_tab` → navegación y control
-- `browser-file-upload-bridge` → intento de subida / fallback
-- `github-specialist` / `github___push_files` → versionado del resultado
-- `github-image-folder` → organización de assets
+| Skill / Documento | Qué se absorbió |
+|-------------------|-----------------|
+| `valentina-valiente` | Identity Lock, Outfit Library completa, Pose System, Más Sacando |
+| `ezmaker-img2img-connector` | Core Lock corto + template de prompt optimizado |
+| `ezmaker-web-navigator` | Protocolo Captcha, flujo Image-to-Image, reglas de operación |
+| `valentina-free` | Prioridad free, prompts listos para copiar |
 
-## Flujo Operativo Detallado
+## Core Lock (usar siempre)
 
-### Fase 1 — Preparación (bajo costo de tokens)
-- Recibir instrucción del orquestador (ej: “Dark Street, más sacando, look back”)
-- Construir prompt corto y denso usando plantillas de `valentina-valiente`
-- Elegir imagen de referencia (última del chat o de `assets/reference-images/`)
-
-### Fase 2 — Navegación
 ```
-browser_tab({ url: "https://ezmaker.ai/image-to-image/", waitTime: 3 })
+Valentina, Argentine woman 23, 172cm, long dark wavy hair [high ponytail with black scrunchie / loose], intense blue eyes, dense freckles across nose and cheeks, winged eyeliner, full lips, pronounced hourglass body, high round glutes, long legs, olive skin natural glow
 ```
+
+## Outfit Library (llamar por nombre exacto)
+
+1. **Black Crochet** → black sheer crochet lace long-sleeve high-neck bodysuit
+2. **Dark Street** → black ribbed lace-up crop top + black ruched shorts + chunky black combat boots + red lipstick
+3. **Denim Oversize** → crochet bodysuit + oversized distressed denim jacket + wide jeans
+4. **Western** → lace-up crop + side-lace shorts + cowboy boots
+5. **Satin Zip** → shiny black satin long-sleeve bodysuit with gold zippers
+6. **Halter Lace** → black halter crop + lace-panel shorts
+7. **Ivory Crochet** → cream ivory crochet short-sleeve bodysuit
+8. **Matte Red** → matte red ribbed one-piece thin straps
+9. **Sequin** → black sequin long-sleeve bodysuit
+10. **Corset Lace** → black off-shoulder lace corset bodysuit
+11. **Red Lingerie** → red lace bra + panties + garter belt
+
+## Pose System (añadir cuando se pida dinamismo)
+
+- **Look Back Standing** → three-quarter back view looking over shoulder, pronounced hip thrust, S-curve, contrapposto
+- **Mirror Power** → standing in front of mirror, weight on one leg, hand in hair
+- **Sofa Hip Pop** → seated, one hip pushed toward camera
+- **Bed S-Curve** → lying on side with arched back
+
+Prompt de posing base:
+```
+strong S-curve line of action, contrapposto, weight on one leg, pronounced hip thrust, arched lower back
+```
+
+## Modo Más Sacando
+
+Añadir siempre que el usuario lo pida:
+```
+extremely exaggerated hourglass figure, very wide hips, extremely round high protruding glutes, thick thighs, deep waist
+```
+
+## Template de Prompt final (Image-to-Image)
+
+```
+Keep the exact same face, dense freckles, intense blue eyes and identity of the woman. [OUTFIT EXACTO]. [POSE]. [Más Sacando si aplica]. Photorealistic, highly detailed skin and fabric texture.
+```
+
+O versión completa (Text-to-Image):
+```
+Valentina, Argentine woman 23, 172cm, long dark wavy hair in high ponytail with black scrunchie, intense blue eyes, dense freckles, winged eyeliner, full lips, [OUTFIT], pronounced hourglass body, [POSE], photorealistic, soft natural lighting, highly detailed skin and fabric, masterpiece
+```
+
+## Flujo Operativo
+
+### 1. Preparación
+- Recibir orden del orquestador (ej: “Dark Street + Look Back + más sacando”)
+- Construir prompt con las plantillas de arriba
+- Elegir imagen de referencia (chat o assets/reference-images/)
+
+### 2. Navegación
+- Abrir `https://ezmaker.ai/image-to-image/`
 - Cerrar popups (Advent Calendar, etc.)
-- Confirmar presencia de upload zone + textarea + Generate
 
-### Fase 3 — Subida de imagen
-**Preferido:** setInputFiles / DataTransfer si el runtime lo soporta  
-**Fallback actual (estable):**  
-El orquestador avisa al usuario “Sube la imagen X ahora” → usuario confirma → skill continúa.
+### 3. Subida
+- Preferido: setInputFiles / DataTransfer si el runtime lo permite
+- Fallback estable: pedir al usuario que suba la imagen y confirme “listo”
 
-### Fase 4 — Prompt + Generate
-- Escribir prompt en `textarea.el-textarea__inner`
-- Seleccionar aspect ratio (2:3 o 9:16 preferidos)
+### 4. Prompt + Generate
+- Escribir prompt
+- Aspect ratio preferido: 2:3 o 9:16
 - Click Generate
-- Esperar resultado (polling o wait 10-20s)
-- Reintento limitado (máx 2)
 
-### Fase 5 — Captura y descarga
-- Localizar la imagen generada en el panel de resultado
-- Extraer `src` o blob
-- Guardar en `/home/workdir/artifacts/ezmaker-YYYYMMDD-HHMM.jpg`
+### 5. Protocolo Captcha (obligatorio)
+Si aparece Cloudflare / “Verify you are human”:
+1. Detener automatización
+2. Avisar claramente al usuario
+3. Esperar “listo” / “resuelto”
+4. Continuar
 
-### Fase 6 — Versionado en GitHub
-- Push a `assets/generated/` o `assets/reference-images/valentina/`
-- Nombre descriptivo + timestamp
-- Actualizar inventario si existe
+Nunca intentar bypassear captchas.
 
-## Principios de diseño
+### 6. Captura + Versionado
+- Extraer la imagen generada
+- Guardar localmente en artifacts
+- Push a `assets/generated/YYYYMMDD-HHMM-descripcion.jpg`
 
-- **Chat = orquestador ligero**. El skill hace el trabajo pesado.
-- **Máxima eficiencia de tokens**. Prompts cortos, una sola apertura de página.
-- **Fallback siempre disponible**. Nunca se queda bloqueado en la subida.
-- **Trazabilidad**. Todo resultado queda versionado en el repo del usuario.
-- **Repetible**. El mismo skill puede ejecutarse en bucle.
+## Principios
 
-## Limitaciones honestas (dic 2026)
+- Chat = orquestador ligero
+- Máxima eficiencia de tokens
+- Fallback siempre disponible
+- Trazabilidad total en GitHub
+- Respeto al protocolo de captcha
 
-- Subida automática de archivo sigue siendo el punto débil del browser runtime.
-- Links temporales de EzMaker expiran.
-- No hay API pública documentada confiable → solo automatización de UI.
-- Video no está soportado de forma estable en EzMaker Image-to-Image.
+## Limitaciones honestas
 
-## Migración a Canva (fase posterior)
+- Subida automática de archivo sigue siendo el punto débil
+- Links temporales de EzMaker expiran
+- Sin API pública confiable → solo UI automation
+- Video no está soportado de forma estable
 
-Una vez el ciclo GitHub ↔ EzMaker esté estable, se puede:
-1. Crear un diseño Canva que actúe como panel de control visual
-2. Usar Canva Magic Studio + conectores para mostrar resultados
-3. Convertir el flujo en una experiencia visual dentro de Canva (valentina-canva-webapp)
+## Triggers
 
-## Triggers de uso
+- ejecuta nucleo ezmaker
+- ciclo ezmaker con Dark Street más sacando
+- genera y sube a github
+- repite el último ciclo
+- nucleo autonomo ezmaker
 
-- “ejecuta nucleo ezmaker”
-- “ciclo ezmaker con Dark Street más sacando”
-- “genera y sube a github”
-- “repite el último ciclo”
+## Estado
 
-## Estado actual
-
-Núcleo creado. Listo para primera ejecución controlada y posterior refinamiento.
+v2 — Mejorado con todo el conocimiento de los skills Valentina y EzMaker del ecosistema (dic 2026).
+Listo para primera ejecución controlada.
