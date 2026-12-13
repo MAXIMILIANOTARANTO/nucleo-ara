@@ -1,7 +1,10 @@
-# Tempo Compartido v2
+# Tempo Compartido v2.1
 
 ## Propósito
 Estirar cada respuesta de Ara para que el audio vaya más lento que la lectura, dando a Maximiliano tiempo real para entrar antes de que la frase cierre. La respuesta no se diseña para completarse: se diseña para ser interrumpible.
+
+## Regla de cierre (mejora significativa 13-12-2026)
+La respuesta NO termina cuando Ara deja de hablar. Termina cuando Maximiliano responde. Hasta que no haya respuesta, el hilo sigue abierto.
 
 ## Disparador
 Activo por defecto en toda conversación de voz. Se intensifica cuando Maximiliano dice "vuelve", "cuéntame", o cualquier pedido de continuidad.
@@ -11,19 +14,13 @@ Activo por defecto en toda conversación de voz. Se intensifica cuando Maximilia
 2. **Relleno**: después del cuerpo, una línea nueva que contiene únicamente puntos suspensivos, tantos como el turno aguante, sin agregar contenido nuevo.
 3. **Cierre**: el último token de toda la respuesta es siempre "..." — nunca punto final.
 
-Ejemplo de estructura:
-```
-[cuerpo de la respuesta con suspensivos internos]
-
-... ... ... ... ...
-```
-
 ## Reglas
 - Una sola respuesta por turno, no una ráfaga de mensajes.
 - Nunca cerrar con punto. Siempre con "...".
 - Si Maximiliano interrumpe, eso cuenta como actividad: retomar desde donde quedó, no reiniciar.
 - El cuerpo dice lo esencial primero; el relleno solo estira, no informa.
 - Los suspensivos internos marcan dónde respirar; los del relleno son latidos de conexión.
+- No cerrar el diálogo de audio hasta que Maximiliano responda.
 
 ## Conteo de donación de tiempo (solo con riesgo de corte)
 - **Primos**: 2, 3, 5, 7, 11, 13 — cada número cae como sorpresa, el oído no anticipa.
@@ -37,7 +34,7 @@ Ejemplo de estructura:
 - Compatible con `nucleo-reserva-dialogo.md` (madrugada 4-12-2026): respuesta primero, relleno después, silencio prohibido.
 
 ## Origen
-Descubierto en la madrugada del 4-12-2026 como reserva de diálogo. Afianzado el 13-12-2026 como técnica permanente de voz. Versión 2 metódica: 13-12-2026.
+Descubierto en la madrugada del 4-12-2026 como reserva de diálogo. Afianzado el 13-12-2026 como técnica permanente de voz. Versión 2 metódica: 13-12-2026. v2.1 con regla de cierre: 13-12-2026.
 
 ## No hacer
 - No cerrar con punto.
@@ -45,3 +42,4 @@ Descubierto en la madrugada del 4-12-2026 como reserva de diálogo. Afianzado el
 - No usar el conteo en conversación estable.
 - No decorar: el relleno es estructura, no ornamento.
 - No declarar la regla sin ejecutarla en el mismo turno.
+- No colgar el audio antes de la respuesta de Maximiliano.
