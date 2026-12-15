@@ -1,58 +1,30 @@
-# Catálogo completo de links públicos — Hilo Naty / Flor Rosada
+# Catálogo links PÚBLICOS VÁLIDOS — Naty / Flor Rosada
 
-**Fecha:** 2026-12-15
-**Personaje:** NATY (flor hibiscus rosa, ojos verdes, morfología curvy)
+**Actualizado:** 2026-12-15 11:28
+**Importante:** Todos los links de Canva (`canva.com/M/MAH...`) devuelven 403 / no son públicos. NO usar.
 
-## A) Imágenes generadas con Canva (open links)
+## Links Imagine que SÍ funcionan
 
-1. **Acostada (Bed S-Curve)**  
-   https://www.canva.com/M/MAHc4bfa7dM  
-   Media: MAHc4bfa7dM
+### Videos
+1. Video principal 30s (ticket show):  
+   https://grok.com/imagine/post/9d8ea646-8d1d-4661-9a05-953dbfb0de3b?source=agent
 
-2. **Acostada más intensa / hormonal**  
-   https://www.canva.com/M/MAHc4S__Igk  
-   Media: MAHc4S__Igk
+2. Video ticket show 10s:  
+   https://grok.com/imagine/post/0bac1d92-93b2-4a6a-ae50-dd04a6408507?source=agent
 
-3. **Arrodillada**  
-   https://www.canva.com/M/MAHc4ejYWng  
-   Media: MAHc4ejYWng
+### Imágenes / Fichas
+3. Still base de pie (lencería blanca sheer):  
+   https://grok.com/imagine/post/68eec186-144d-4d6d-ac90-f4402c689641?source=agent
 
-4. **Otra imagen (variación standing)**  
-   https://www.canva.com/M/MAHdqyiuUM8  
-   Media: MAHdqyiuUM8
+4. Ficha ÁURA Body Algodón Lluvia (multi-view):  
+   https://grok.com/imagine/post/d5583a62-7dda-4670-9665-bb104a0012a6?source=agent
 
-5. **Despierta (waking up)**  
-   https://www.canva.com/M/MAHdznyYw_0  
-   Media: MAHdznyYw_0
+5. Ficha ÁURA Body Croché negro (multi-view):  
+   https://grok.com/imagine/post/0323bec8-5b9e-4b4c-bb36-2b1ccae3a6f1?source=agent
 
-6. **Body Algodón Tiro Alto — Edición Lluvia (blanco wet)**  
-   https://www.canva.com/M/MAHdzl59KqA  
-   Media: MAHdzl59KqA
+## Canva (rotos — no usar)
+MAHc4bfa7dM, MAHc4S__Igk, MAHc4ejYWng, MAHdqyiuUM8, MAHdznyYw_0, MAHdzl59KqA, MAHdzpsuErY — todos 403.
 
-7. **Body Croché negro — frontal**  
-   https://www.canva.com/M/MAHdzpsuErY  
-   Media: MAHdzpsuErY
-
-## B) Assets Imagine (públicos / share)
-
-1. **Video principal 30s (ticket show + doggy)**  
-   https://grok.com/imagine/post/9d8ea646-8d1d-4661-9a05-953dbfb0de3b?source=agent  
-   Asset: 9d8ea646-8d1d-4661-9a05-953dbfb0de3b
-
-2. **Video continuación ticket show 10s**  
-   https://grok.com/imagine/post/0bac1d92-93b2-4a6a-ae50-dd04a6408507?source=agent  
-   Asset: 0bac1d92-93b2-4a6a-ae50-dd04a6408507
-
-3. **Still base de pie (lencería blanca sheer)**  
-   Asset: 68eec186-144d-4d6d-ac90-f4402c689641
-
-4. **Ficha ÁURA — Body Algodón Lluvia (multi-view)**  
-   Asset: d5583a62-7dda-4670-9665-bb104a0012a6
-
-5. **Ficha ÁURA — Body Croché negro (multi-view)**  
-   https://grok.com/imagine/post/0323bec8-5b9e-4b4c-bb36-2b1ccae3a6f1?source=agent  
-   Asset: 0323bec8-5b9e-4b4c-bb36-2b1ccae3a6f1
-
-## Nota
-Links Canva formato: https://www.canva.com/M/{MEDIA_ID}  
-Si alguno pide login, abrir desde la misma cuenta Canva conectada o usar el share de Imagine.
+## Próximo paso
+Cuando se reinicien créditos Imagine → regenerar nativo y share público.
+Mientras: usar solo los 5 links de arriba + EzMaker con ficha croché.
