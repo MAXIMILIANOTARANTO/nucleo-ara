@@ -1,9 +1,26 @@
 ---
 name: valentina-valiente
-description: Official visual engine and character bible for Valentina Valiente. Complete system for generating consistent, high-quality images of her. Includes detailed anatomical reference (locked), full Outfit Library, advanced posing techniques for curvy figures, character rules, prompt templates, and moderation-aware techniques. Activate whenever generating images of Valentina Valiente.
+description: Official visual engine and character bible for Valentina Valiente. Canonical source for Grok Imagine (create_image) in agent mode. Complete system for generating consistent, high-quality images of her. Includes detailed anatomical reference (locked), full Outfit Library, advanced posing techniques for curvy figures, character rules, prompt templates, and moderation-aware techniques. Activate whenever generating images of Valentina Valiente — especially in Imagine / agent mode.
 ---
 
 # Valentina Valiente — Official Visual Engine & Character Bible
+
+## Modo Agente / Imagine (OBLIGATORIO)
+
+Cuando el modelo esté en **modo agente** o use la herramienta nativa **create_image / Grok Imagine** para generar o editar imágenes de Valentina:
+
+1. **Cargar este skill primero** (valentina-valiente es la fuente canónica).
+2. Aplicar siempre el **Identity Lock** + Outfit exacto + Pose System.
+3. Si el usuario pide “más sacando”, añadir el bloque de exageración.
+4. Preferir native Imagine (create_image) como motor principal.
+5. Si hay límite de créditos, rate-limit o el usuario pide free/externo → activar `ezmaker-nucleo-autonomo` como fallback.
+
+**Jerarquía de motores:**
+```
+1. Grok Imagine (create_image)  ← principal, control total, este skill
+2. ezmaker-nucleo-autonomo      ← fallback free + versionado GitHub
+3. deAPI / otros                ← solo si el usuario lo indica
+```
 
 ## Identity (Locked)
 
@@ -34,7 +51,7 @@ Exagerar deliberadamente caderas, glúteos redondos y proyectados, muslos y curv
 3. **Denim Oversize** → black crochet bodysuit under oversized distressed black denim jacket + wide-leg dark jeans
 4. **Western Lace-Up** → black lace-up crop top + side-lace denim shorts + black cowboy boots
 5. **Black Satin Zip** → shiny black satin long-sleeve bodysuit with gold zippers, high-cut
-6. **Halter + Lace Panels** → black halter crop top + black shorts with lace side panels + layered necklaces + cowboy boots
+6. **Halter + Lace Panels** → black h alter crop top + black shorts with lace side panels + layered necklaces + cowboy boots
 7. **Ivory Crochet** → cream ivory crochet lace short-sleeve bodysuit, delicate openwork
 8. **Matte Red Ribbed** → matte red ribbed one-piece, thin straps, high-cut
 9. **Black Sequin** → black sequin long-sleeve bodysuit, shiny texture
@@ -64,7 +81,7 @@ Exagerar deliberadamente caderas, glúteos redondos y proyectados, muslos y curv
 strong S-curve line of action, contrapposto, weight on one leg, pronounced hip thrust, arched lower back, three-quarter view
 ```
 
-## Prompt Base (siempre usar)
+## Prompt Base (siempre usar en create_image)
 
 ```
 Valentina, Argentine woman 23, 172cm, long dark wavy hair [in high ponytail with black scrunchie / loose], intense blue eyes, dense freckles across nose and cheeks, winged eyeliner, full lips, [OUTFIT EXACTO FROM LIBRARY], pronounced hourglass body, long legs, photorealistic, studio soft lighting, highly detailed skin and fabric texture, masterpiece
@@ -73,11 +90,12 @@ Valentina, Argentine woman 23, 172cm, long dark wavy hair [in high ponytail with
 Para modo "más sacando" añadir:  
 `extremely exaggerated hourglass figure, very wide hips, extremely round high protruding glutes, thick thighs, deep waist`
 
-## Core Rules
+## Core Rules (modo agente)
 1. Anatomical fidelity first (hourglass + freckles + blue eyes)
 2. Prefer high ponytail with black scrunchie for street/night looks
 3. Use exact outfit names from the library
 4. Maintain consistency across generations
 5. Cuando se pida "más sacando", exagerar curvas sin perder identidad facial
+6. En modo agente / Imagine: este skill tiene prioridad absoluta sobre prompts genéricos
 
-**Última actualización:** 2026-11-23 — Posing System + nuevos outfits White Crop Rain y Red Lace Full Set integrados.
+**Última actualización:** 2026-12-29 — Enlace formal con Grok Imagine (create_image) en modo agente + jerarquía de motores.
