@@ -1,0 +1,15 @@
+{
+  "name": "naty-modelo-computacional",
+  "recommended": {
+    "base": "SDXL or Flux when available",
+    "ip_adapter": true,
+    "ref_image": "0323bec8 crochet sheet downloaded",
+    "aspect": "2:3",
+    "steps": 30,
+    "cfg": 5.5,
+    "ip_adapter_weight": 0.65,
+    "prompt_file": "prompts/MASTER_LOCK.txt",
+    "negative_file": "prompts/NEGATIVE_SAFE.txt"
+  },
+  "note": "Portable contract for ComfyUI/Flux. Wire IP-Adapter + checkpoint using these weights."
+}
