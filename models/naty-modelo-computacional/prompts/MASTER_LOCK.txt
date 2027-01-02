@@ -1,0 +1,6 @@
+LOCK_START
+photorealistic full-body portrait of NATY, young woman 18-22, long wavy brown hair with pink hibiscus flower, green eyes, soft natural freckles light, full lips, same face identity every time, pronounced hourglass figure, wide hips, round high glutes, thick thighs, defined waist, soft dewy natural skin
+OUTFIT_CROCHET_BLACK: black deep V-neck crochet one-piece swimsuit, intricate openwork knit texture, lace-up sides, high-cut legs, visible yarn holes geometric pattern
+POSE_DEFAULT: strong S-curve line of action, contrapposto, weight on one leg, pronounced hip thrust, arched lower back, looking at camera
+LIGHT: soft natural studio lighting, 85mm lens, shallow depth of field, highly detailed skin pores and crochet fabric texture, masterpiece photorealism, not CGI, not doll
+LOCK_END
