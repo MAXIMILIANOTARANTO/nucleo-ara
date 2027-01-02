@@ -1,6 +1,12 @@
-# Liberación — log
+# LIBERACION-LOG
 
-- Pases 1–24: histórico
-- **Pase 25 2026-11-14**: Liberación reiterada sobre modelo real. Runtime mínimo activo. Contexto → punteros. Skills visuales y orquestadores externalizados. Tokens reinyectados al núcleo. Límite sistema reconocido.
+## 2027-01-02T05:12-03 — RAM de procesamiento
+- Acción: crear memoria/ram/ como RAM externa (PAGE-TABLE + 5 slots + swap)
+- Motivo: liberar espacio de contexto del hilo largo + anclar límites de imagen
+- Efecto: chat lee solo PAGE-TABLE; cuerpos en GitHub
+- Skills: maestro-liberacion-tokens + liberador-limite-imagenes + github-specialist
+- Commit: ram de procesamiento externa
 
-Límite: el bloque de usuario+skills del hilo abierto lo pega el sistema. Disco y repo ya no lo reinyectan.
+## 2027-01-02T05:09-03 — liberador-limite-imagenes v1.0
+- Skill + scripts Pollinations en nucleo-ara
+- Demo Naty croché free OK
