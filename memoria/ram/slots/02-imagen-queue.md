@@ -1,34 +1,31 @@
-# Slot 02 — COLA DE IMAGEN + LIBERADOR (HOT)
+# Slot 02 — COLA DE IMAGEN + LIBERADOR (HOT) v1.1
 
-## Jerarquía liberador-limite-imagenes
-1. Grok Imagine nativo
-2. Pollinations free (1/45s, modelo sana)
+**TS update:** 2027-01-02T05:16-03
+
+## Jerarquía
+1. Grok Imagine nativo → LÍMITE (probado 2027-01-02)
+2. Pollinations free → OPERATIVO (tests PASS)
 3. EzMaker UI
 4. Canva Magic
-5. Prompt pack + memoria (nunca sin artefacto)
+5. Prompt pack + memoria
 
-## Estado cuotas (2027-01-02)
-- Imagine imagen: LÍMITE
-- Imagine video: LÍMITE
-- Pollinations: OPERATIVO (usado OK)
-- Canva open links: 403 (no confiar)
-
-## Cola pendiente
-1. Naty croché — front S-curve (parcial free hecho)
-2. Naty arrodillada (video/imagen)
-3. Naty despierta / Look Back
-4. Más Sacando sobre croché
-5. Variante body lluvia
-
-## Artefactos free generados
-- artifacts/naty_crochet_pollinations_2027-01-02.jpg
-- artifacts/naty_crochet_v2_2027-01-02.jpg
-- artifacts/naty_lib_2027-01-02_2027010201.jpg
-
-## Prompt lock Naty croché
-```
-photorealistic full-body young woman long wavy brown hair pink hibiscus flower green eyes black deep V crochet one-piece, pronounced hourglass, S-curve contrapposto hip thrust, soft light, detailed fabric, 85mm photorealism
+## Pipeline
+```bash
+bash skills/liberador-limite-imagenes/scripts/run_pipeline.sh naty_crochet|naty_lookback|valentina_darkstreet [seed]
 ```
 
-## Acción al liberar
-bash skills/liberador-limite-imagenes/scripts/pollinations_gen.sh "$PROMPT" $SEED naty_lib /workspace/artifacts
+## Tests 2027-01-02
+1-5 PASS · 6 Imagine FAIL esperado · rate-limit 33s/41s OK
+
+## Cola
+1. [DONE free] Naty croché front
+2. [DONE free] Naty Look Back
+3. [PEND] arrodillada nativo cuando Imagine reset
+4. [PEND] Más Sacando
+5. [PEND] body lluvia
+
+## Artefactos free
+- naty_opt_2027010202
+- naty_lookback_2027010203
+- naty_crochet_2027010204
+- naty_lib_2027010201
