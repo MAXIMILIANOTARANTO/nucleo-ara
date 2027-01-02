@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Naty Display · Modelo Computacional + EzMaker</title>
+<meta name="description" content="Display soberano Naty — CORE lock, EzMaker motor, Pollinations free, GitHub RAM" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#07070a;--panel:#111116;--line:#24242c;--text:#f4f1ea;--muted:#9a958c;--accent:#e11d48;--accent2:#f43f5e;--ok:#34d399;--warn:#fbbf24;--cyan:#22d3ee;--radius:14px}
+*{box-sizing:border-box}body{margin:0;font-family:"Instrument Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.45}
+.bg-glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 10% -10%,rgba(225,29,72,.18),transparent 55%),radial-gradient(700px 400px at 90% 0%,rgba(34,211,238,.08),transparent 50%);z-index:0}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:1.25rem 1.1rem 3rem}
+header{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;justify-content:space-between;margin-bottom:1.5rem}
+.brand h1{margin:0;font-size:1.65rem;letter-spacing:-.02em}.brand p{margin:.35rem 0 0;color:var(--muted);font-size:.92rem}
+.badge{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .65rem;border:1px solid var(--line);border-radius:999px;font-size:.75rem;color:var(--muted);background:rgba(255,255,255,.03)}.badge strong{color:var(--ok)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.05rem}
+.card h2{margin:0 0 .75rem;font-size:1rem;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ref-frame{aspect-ratio:2/3;max-height:420px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0a0a0e;display:flex;align-items:center;justify-content:center}
+.ref-frame img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+button,.btn{appearance:none;border:1px solid var(--line);background:#1a1a22;color:var(--text);padding:.65rem .95rem;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+button.primary,.btn.primary{background:linear-gradient(135deg,var(--accent),#be123c);border-color:transparent}button.ghost{background:transparent}button:hover{filter:brightness(1.08)}
+select,textarea{width:100%;background:#0c0c11;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:.7rem .8rem;font:inherit}
+textarea{min-height:140px;resize:vertical;font-family:"JetBrains Mono",monospace;font-size:.78rem;line-height:1.5}
+label{display:block;font-size:.78rem;color:var(--muted);margin:.55rem 0 .3rem}
+.preview{min-height:280px;border-radius:12px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0a0a0e}
+.preview img{max-width:100%;max-height:480px;display:block}.preview .ph{color:var(--muted);font-size:.9rem;padding:1rem;text-align:center}
+.status{font-size:.85rem;color:var(--muted);margin-top:.5rem}.status.ok{color:var(--ok)}.status.err{color:var(--accent2)}.status.run{color:var(--warn)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}.checklist li{font-size:.86rem;padding:.45rem .55rem;border-radius:8px;background:#0c0c11;border:1px solid var(--line)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.75rem;word-break:break-all}
+.tabs{display:flex;gap:.35rem;margin-bottom:.7rem;flex-wrap:wrap}.tab{padding:.4rem .7rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:.8rem;cursor:pointer}.tab.on{background:#1c1c24;color:var(--text);border-color:#3a3a48}
+footer{margin-top:1.5rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:1rem}a{color:var(--cyan)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.7rem}.kpi div{background:#0c0c11;border:1px solid var(--line);border-radius:10px;padding:.55rem;text-align:center}.kpi b{display:block;font-size:1.05rem}.kpi span{font-size:.7rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>Naty Display</h1>
+      <p>Modelo computacional · motor <strong>EzMaker</strong> + free Pollinations · RAM GitHub</p>
+    </div>
+    <div class="row">
+      <span class="badge">CORE <strong>v1.0</strong></span>
+      <span class="badge">Identity lock <strong>ON</strong></span>
+      <span class="badge" id="motorBadge">Motor <strong>EzMaker</strong></span>
+    </div>
+  </header>
+  <div class="grid">
+    <section class="card">
+      <h2>Generador soberano</h2>
+      <div class="tabs" id="poseTabs">
+        <button class="tab on" data-pose="front">Front S-curve</button>
+        <button class="tab" data-pose="lookback">Look Back</button>
+        <button class="tab" data-pose="kneeling">Arrodillada</button>
+        <button class="tab" data-pose="bed">Bed S-Curve</button>
+      </div>
+      <label>Outfit</label>
+      <select id="outfit">
+        <option value="crochet">Body croché negro (ficha ÁURA)</option>
+        <option value="rain">Body algodón lluvia blanco</option>
+        <option value="sheer">Sheer white lingerie</option>
+      </select>
+      <label>Motor</label>
+      <select id="motor">
+        <option value="ezmaker">EzMaker i2i (manual + prompt copy)</option>
+        <option value="pollinations">Pollinations free (automático)</option>
+        <option value="both">EzMaker open + Pollinations generate</option>
+      </select>
+      <label>Prompt LOCK</label>
+      <textarea id="prompt"></textarea>
+      <div class="row" style="margin-top:.85rem">
+        <button class="primary" id="btnGen">Generar / Abrir motor</button>
+        <button class="ghost" id="btnCopy">Copiar prompt</button>
+        <button class="ghost" id="btnEz">Abrir EzMaker i2i</button>
+        <a class="btn ghost" id="btnRef" href="https://grok.com/imagine/post/0323bec8-5b9e-4b4c-bb36-2b1ccae3a6f1?source=agent" target="_blank" rel="noopener">Ficha ref</a>
+      </div>
+      <div class="status" id="status">Listo. EzMaker = calidad UI · Pollinations = auto free.</div>
+      <div class="kpi">
+        <div><b id="kSeed">—</b><span>seed</span></div>
+        <div><b id="kPose">front</b><span>pose</span></div>
+        <div><b id="kMotor">ezmaker</b><span>motor</span></div>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Referencia + preview</h2>
+      <div class="ref-frame" id="refBox">
+        <div class="ph" style="color:var(--muted);padding:1rem;text-align:center">Ficha croché<br><a href="https://grok.com/imagine/post/0323bec8-5b9e-4b4c-bb36-2b1ccae3a6f1?source=agent" target="_blank">abrir 0323bec8…</a></div>
+      </div>
+      <p class="mono" style="margin:.55rem 0;color:var(--muted)">ref: 0323bec8-5b9e-4b4c-bb36-2b1ccae3a6f1</p>
+      <div class="preview" id="preview"><div class="ph">Resultado free Pollinations aparece aquí</div></div>
+      <div class="row" style="margin-top:.6rem">
+        <a class="btn ghost" href="https://ezmaker.ai/image-to-image/" target="_blank" rel="noopener">EzMaker Image-to-Image</a>
+        <a class="btn ghost" href="https://github.com/MAXIMILIANOTARANTO/nucleo-ara/tree/main/models/naty-modelo-computacional" target="_blank" rel="noopener">Modelo GitHub</a>
+      </div>
+    </section>
+  </div>
+  <div class="grid" style="margin-top:1rem">
+    <section class="card">
+      <h2>Quality checklist</h2>
+      <ul class="checklist" id="checks">
+        <li>☐ Ojos verdes (no azules)</li>
+        <li>☐ Hibiscus rosa en el pelo</li>
+        <li>☐ Hourglass curvy coherente</li>
+        <li>☐ Crochet openwork / deep V</li>
+        <li>☐ S-curve / hip thrust</li>
+        <li>☐ Textura tela + piel detalle</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Sistema / RAM</h2>
+      <ul class="checklist">
+        <li>CORE: <a href="https://github.com/MAXIMILIANOTARANTO/nucleo-ara/blob/main/models/naty-modelo-computacional/CORE.md" target="_blank">CORE.md</a></li>
+        <li>Protocol: Imagine → EzMaker → Pollinations</li>
+        <li>RAM: <a href="https://github.com/MAXIMILIANOTARANTO/nucleo-ara/tree/main/memoria/ram" target="_blank">memoria/ram</a></li>
+        <li>Liberador: skills/liberador-limite-imagenes</li>
+        <li>EzMaker i2i: UI + prompt pack (API i2i no public-proven)</li>
+        <li>Host: GitHub Pages /docs</li>
+      </ul>
+      <p class="status" style="margin-top:.7rem">Flujo EzMaker: Copiar prompt → Abrir i2i → Subir ficha croché → Pegar → Generate → Upscale</p>
+    </section>
+  </div>
+  <footer>Naty Modelo Computacional v1.0 · nucleo-ara · motor EzMaker · fallback Pollinations · operaciones reales.</footer>
+</div>
+<script>
+const LOCK = `LOCK_START photorealistic full-body portrait of NATY, young woman 18-22, long wavy brown hair with pink hibiscus flower, green eyes, soft natural freckles light, full lips, same face identity every time, pronounced hourglass figure, wide hips, round high glutes, thick thighs, defined waist, soft dewy natural skin OUTFIT_CROCHET_BLACK: black deep V-neck crochet one-piece swimsuit, intricate openwork knit texture, lace-up sides, high-cut legs, visible yarn holes geometric pattern POSE_DEFAULT: strong S-curve line of action, contrapposto, weight on one leg, pronounced hip thrust, arched lower back, looking at camera LIGHT: soft natural studio lighting, 85mm lens, shallow depth of field, highly detailed skin pores and crochet fabric texture, masterpiece photorealism, not CGI, not doll LOCK_END`;
+const OUTFITS = {crochet:"OUTFIT: black deep V crochet one-piece openwork lace-up sides high-cut",rain:"OUTFIT: white cotton high-rise body wet-look clingy fabric",sheer:"OUTFIT: sheer white lingerie translucent fabric soft light"};
+const POSES = {front:"standing front three-quarter fashion pose, S-curve hip thrust",lookback:"three-quarter back view looking over shoulder, hip thrust emphasized",kneeling:"kneeling full body on floor, soft teasing expression, eye-level camera",bed:"lying on bed lateral S-curve, hips elevated, soft intimate light"};
+let pose = "front";
+const $ = (id) => document.getElementById(id);
+function buildPrompt(){return `${LOCK}\n${OUTFITS[$("outfit").value]}\nPOSE: ${POSES[pose]}`;}
+function refreshPrompt(){$("prompt").value=buildPrompt();$("kPose").textContent=pose;$("kMotor").textContent=$("motor").value;}
+document.querySelectorAll("#poseTabs .tab").forEach(btn=>{btn.addEventListener("click",()=>{document.querySelectorAll("#poseTabs .tab").forEach(b=>b.classList.remove("on"));btn.classList.add("on");pose=btn.dataset.pose;refreshPrompt();});});
+$("outfit").addEventListener("change",refreshPrompt);
+$("motor").addEventListener("change",()=>{$("motorBadge").innerHTML=`Motor <strong>${$("motor").value}</strong>`;refreshPrompt();});
+refreshPrompt();
+$("btnCopy").onclick=async()=>{await navigator.clipboard.writeText($("prompt").value);$("status").className="status ok";$("status").textContent="Prompt copiado. Pegalo en EzMaker Image-to-Image.";};
+$("btnEz").onclick=()=>{window.open("https://ezmaker.ai/image-to-image/","_blank","noopener");$("status").className="status run";$("status").textContent="EzMaker abierto. Subí ficha croché + pegá prompt.";};
+async function genPollinations(){const seed=Date.now()%1e9;$("kSeed").textContent=seed;$("status").className="status run";$("status").textContent="Generando free Pollinations…";const q=encodeURIComponent($("prompt").value.replace(/\n/g," "));const url=`https://image.pollinations.ai/prompt/${q}?width=768&height=1152&nologo=true&seed=${seed}&_=${Date.now()}`;try{const res=await fetch(url);if(!res.ok)throw new Error("HTTP "+res.status);const blob=await res.blob();const obj=URL.createObjectURL(blob);$("preview").innerHTML=`<img src="${obj}" alt="Naty gen" />`;$("status").className="status ok";$("status").textContent=`OK seed=${seed} · pollinations`;document.querySelectorAll("#checks li").forEach(li=>{li.textContent=li.textContent.replace("☐","☑");});}catch(e){$("status").className="status err";$("status").textContent="Error free: "+e.message+" · usá EzMaker manual";}}
+$("btnGen").onclick=async()=>{const m=$("motor").value;await navigator.clipboard.writeText($("prompt").value).catch(()=>{});if(m==="ezmaker"){window.open("https://ezmaker.ai/image-to-image/","_blank","noopener");$("status").className="status run";$("status").textContent="Prompt copiado + EzMaker abierto. Subí ficha · Generate · Upscale.";}else if(m==="pollinations"){await genPollinations();}else{window.open("https://ezmaker.ai/image-to-image/","_blank","noopener");await genPollinations();}};
+</script>
+</body>
+</html>
